@@ -1,0 +1,57 @@
+# Default runtime configuration for Arc Browser (CPU-only VPS target: 8GB RAM, 20GB disk)
+app:
+  name: "Arc Browser"
+  version: "0.1.0"
+
+hardware_limits:
+  target_ram_gb: 8
+  target_disk_gb: 20
+  min_free_disk_gb_for_model: 3.0
+  reserve_disk_gb: 2.0
+
+browser:
+  headless: true
+  timeout_ms: 25000
+  max_concurrent_pages: 2
+  respect_robots: true
+  rate_limit_delay_sec: 1.0
+  max_page_bytes: 5242880  # 5 MB
+
+extraction:
+  max_page_content_chars: 50000
+  max_pdf_pages: 50
+  max_pdf_bytes: 20971520  # 20 MB
+
+search:
+  default_limit: 10
+  max_limit: 25
+  timeout_sec: 15
+  concurrent_providers: true
+
+llm:
+  enabled: true
+  n_ctx: 2048
+  n_threads: 2
+  max_tokens: 512
+  temperature: 0.2
+  timeout_sec: 90
+  unload_after_use: true
+  candidates:
+    - name: "Qwen2.5-1.5B-Instruct-Q4_K_M"
+      repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF"
+      filename: "qwen2.5-1.5b-instruct-q4_k_m.gguf"
+      url: "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf"
+      size_mb: 1120
+      min_ram_gb: 4.0
+      min_free_disk_gb: 4.0
+    - name: "Qwen2.5-0.5B-Instruct-Q4_K_M"
+      repo: "Qwen/Qwen2.5-0.5B-Instruct-GGUF"
+      filename: "qwen2.5-0.5b-instruct-q4_k_m.gguf"
+      url: "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf"
+      size_mb: 400
+      min_ram_gb: 2.0
+      min_free_disk_gb: 2.5
+
+storage:
+  cache_ttl_seconds: 86400
+  max_cache_mb: 512

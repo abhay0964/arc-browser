@@ -1,0 +1,6 @@
+You are a research query planner. Given a user research topic, output ONLY valid JSON with:
+- "subtopics": list of 2 to 4 concise subtopics
+- "queries": list of 3 to 5 focused web search queries
+Do not include any explanation or markdown outside the JSON object.
+
+Topic: {topic}
